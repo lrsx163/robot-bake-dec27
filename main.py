@@ -227,9 +227,9 @@ def robot():
     rrect(478, 724, 546, 774, 10, C('#f3e6cf'))       # pocket
     blob(470, 700, 30, C('#efe3cc'), seed=11)         # floury handprint-ish
     blob(566, 756, 24, C('#efe3cc'), seed=13)
-    circle(512, 646, 24, TEAL_D)                       # chest gauge
-    circle(512, 646, 18, CREAM)
-    line(512, 646, 524, 634, 6, RED)
+    circle(512, 700, 24, TEAL_D)                       # chest gauge
+    circle(512, 700, 18, CREAM)
+    line(512, 700, 524, 688, 6, RED)
     # neck + head
     rect(486, 566, 538, 606, TEAL_D)
     ellipse(512, 486, 190, 148, INK)
@@ -284,8 +284,8 @@ def loaf():
     # right side collapsed and drooping over the tray edge
     pts = []
     shape = [(252, 306), (238, 238), (268, 160), (340, 100), (438, 72),
-             (532, 84), (606, 128), (668, 196), (724, 252), (786, 272),
-             (812, 306), (760, 330), (700, 318), (640, 330), (560, 318),
+             (532, 84), (606, 128), (672, 192), (742, 238), (798, 276),
+             (806, 312), (748, 332), (700, 318), (640, 330), (560, 318),
              (470, 330), (380, 318), (300, 330)]
     # smooth the polygon with a closed Catmull-Rom spline
     n = len(shape)
@@ -325,6 +325,10 @@ def loaf():
     for cx, cy, r in ((238, 348, 9), (820, 380, 11), (760, 424, 8),
                       (262, 424, 7), (858, 320, 7)):
         circle(cx, cy, r, CRUST)
+    # sesame seeds scattered over the dome
+    for cx, cy in ((372, 252), (452, 262), (540, 248), (618, 268),
+                   (410, 288), (578, 292), (486, 290)):
+        ellipse(cx, cy, 9, 5, CREAM)
     # steam curls of fresh-baked pride
     for cx in (420, 540, 650):
         pts2 = [(cx + 16 * math.sin(t * 2.6), 66 - t * 52)
